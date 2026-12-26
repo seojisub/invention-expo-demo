@@ -26,6 +26,8 @@ button[aria-pressed=true],button.pri{background:var(--acc);border-color:var(--ac
 .panel{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>window.BETA_COUNT=1</script>
+<script data-goatcounter="https://mokpo-sigan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <style>
@@ -671,6 +673,8 @@ button[aria-pressed=true]:active,button.pri:active,#bAct:active{box-shadow:0 0 0
       <label class="filebtn full" for="iLoad">저장 파일로 이어 하기<input id="iLoad" type="file" accept=".json,application/json"></label>
     </form>
     <small style="margin:10px 0 0">별명에는 진짜 이름 대신 부르고 싶은 이름을 써요. 기록은 서버가 아니라 이 기기에만 남아요. 저장 파일을 내려받아 두면 다른 기기에서도 이어 할 수 있어요.</small>
+    <small id="betaNote" hidden style="margin:6px 0 0">이 베타 주소는 몇 번 열렸는지만 세요(고트카운터). 별명과 기록은 어디에도 보내지 않아요.</small>
+    <script>if (window.BETA_COUNT) document.getElementById('betaNote').hidden = false;</script>
   </div>
 </div>
 <script>{/*! three.js r170 | MIT License | Copyright 2010-2024 three.js authors */
