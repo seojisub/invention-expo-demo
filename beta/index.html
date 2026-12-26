@@ -34,7 +34,10 @@ var kakao=/KAKAOTALK/i.test(ua),other=/Instagram|FBAN|FBAV|Barcelona|NAVER\(inap
 if(!kakao&&!other){setTimeout(function(){location.replace('play.html')},150);return}
 $('box').hidden=false;$('t').textContent=(android?'크롬':'사파리')+'에서 열어 주세요';
 var ext=kakao?'kakaotalk://web/openExternal?url='+encodeURIComponent(U):android?'intent://'+U.replace('https://','')+'#Intent;scheme=https;package=com.android.chrome;end':'';
-if(ext){$('m').textContent='앱 안의 브라우저는 메모리가 작아서 3D 게임이 계속 새로 열려요. 아래 버튼을 누르면 바깥 브라우저에서 시작돼요.';$('go').hidden=false;$('go').href=ext;$('go').textContent='바깥 브라우저로 시작하기';location.href=ext}
+if(ext){$('m').textContent='앱 안의 브라우저는 메모리가 작아서 3D 게임이 계속 새로 열려요. 아래 버튼을 누르면 바깥 브라우저에서 시작돼요.';$('go').hidden=false;$('go').href=ext;$('go').textContent='바깥 브라우저로 시작하기';
+// 자동으로 넘기는 것은 딱 한 번만. 화면이 새로 열려도 확인 창이 되풀이해서 뜨지 않게 해요.
+var tried=true;try{var n=Date.now(),l=+localStorage.getItem('sigan-ext')||0;tried=!!sessionStorage.getItem('sigan-ext')||n-l<60000;sessionStorage.setItem('sigan-ext','1');localStorage.setItem('sigan-ext',n)}catch(e){}
+if(!tried)location.href=ext}
 else $('m').textContent='앱 안의 브라우저는 메모리가 작아서 3D 게임이 계속 새로 열려요. 화면 구석의 ··· 를 누르고 ‘외부 브라우저에서 열기’를 골라 주세요.';
 $('copy').onclick=function(){var b=this,ok=function(){b.textContent='복사했어요. 브라우저 주소창에 붙여 넣으세요'},old=function(){var t=document.createElement('textarea');t.value=U;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){b.textContent=U}t.remove()};
 if(navigator.clipboard)navigator.clipboard.writeText(U).then(ok,old);else old()};
